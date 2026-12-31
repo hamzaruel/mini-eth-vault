@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_39-bc50e04d61b59be81cd467442c339a023e1f12ce",
+  "solcVersion": "0.8.39",
+  "solcLongVersion": "0.8.39+commit.ce47f2c8",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.25.0"
+  },
+  "userSourceNameMap": {
+    "contracts/MiniVault.sol": "project/contracts/MiniVault.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "osaka",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/MiniVault.sol": {
+        "content": "// SPDX-License-Identifier: UNLICENSED\npragma solidity ^0.8.28;\n\ncontract MiniVault {\n    mapping(address => uint256) public balances;\n\n    event Deposited(address indexed depositor, uint256 amount);\n    event Withdrawn(address indexed withdrawer, uint256 amount);\n\n    function deposit() external payable {\n        require(msg.value > 0, \"Deposit must be greater than zero\");\n        balances[msg.sender] += msg.value;\n        emit Deposited(msg.sender, msg.value);\n    }\n\n    function withdraw(uint256 amount) external {\n        require(amount > 0, \"Withdrawal must be greater than zero\");\n        require(balances[msg.sender] >= amount, \"Insufficient balance\");\n\n        balances[msg.sender] -= amount;\n        emit Withdrawn(msg.sender, amount);\n\n        (bool success, ) = payable(msg.sender).call{value: amount}(\"\");\n        require(success, \"ETH transfer failed\");\n    }\n}\n"
+      }
+    }
+  }
+}
