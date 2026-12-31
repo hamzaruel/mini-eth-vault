@@ -1,0 +1,9 @@
+{
+  "name": "mini-eth-vault",
+  "version": "1.0.0",
+  "type": "module",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
+    "hardhat": "^3.25.0"
+  }
+}
