@@ -53,6 +53,32 @@ npx hardhat run --network localhost scripts/deploy-and-use-vault.ts
 
 The script prints the local contract address and the recorded balance before and after the withdrawal. The local node must stay running while the script runs.
 
+## Sepolia frontend
+
+The React frontend is in `frontend/`. It connects to the deployed MiniVault contract on Sepolia only. It does not need a private key or seed phrase; the connected wallet approves and signs transactions.
+
+### Set up and run
+
+From the repository root, run `cd frontend`, then `npm install`, then `npm run dev`. Open the local URL printed by Vite.
+
+The frontend reads its public contract settings from `frontend/.env`:
+
+- `VITE_VAULT_ADDRESS`: `0xD0D85C3cadA2291fcEd5441608515a84548B5233`
+- `VITE_CHAIN_ID`: `11155111` (Sepolia)
+
+`frontend/.env.example` contains the same non-secret settings as a template. `frontend/.env` and `frontend/node_modules/` are git-ignored.
+
+### Use the vault
+
+1. Open the frontend in a browser with an injected wallet such as MetaMask.
+2. Set the wallet network to Sepolia and connect it.
+3. Check the displayed network, wallet ETH balance, and your recorded vault balance. You can enter another address to inspect its Sepolia balances without connecting it; this is read-only, so transactions require connecting that same address in the wallet.
+4. Enter a positive ETH amount and choose **Deposit ETH**. Approve the transaction in the wallet; after Sepolia confirms it, the balances refresh.
+5. Enter an amount no greater than your recorded vault balance and choose **Withdraw ETH**. Choose **Max** to fill the full recorded balance. Approve it in the wallet; the balances refresh after confirmation.
+6. The page shows validation, wallet, read, and transaction errors, plus wallet approval and confirmation states. Recent transactions sent from this app are listed in the page with their hash and status; this local history is saved in the browser and is not a complete on-chain history.
+
+Before development or build, an npm lifecycle script reads the ABI from `ignition/deployments/chain-11155111/artifacts/MiniVaultModule#MiniVault.json` and writes the ignored `frontend/src/vault-abi.json` file. Do not use this frontend with mainnet; it is configured for Sepolia.
+
 ## Security notes and limits
 
 - The contract checks and reduces the caller's recorded balance before sending ETH. If sending ETH fails, the transaction reverts and the balance update is rolled back.
