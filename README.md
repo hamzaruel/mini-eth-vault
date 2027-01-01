@@ -65,12 +65,13 @@ The frontend reads its public contract settings from `frontend/.env`:
 
 - `VITE_VAULT_ADDRESS`: `0xD0D85C3cadA2291fcEd5441608515a84548B5233`
 - `VITE_CHAIN_ID`: `11155111` (Sepolia)
+- `VITE_WALLETCONNECT_PROJECT_ID`: optional public WalletConnect project ID; set this to enable QR/mobile wallet connections. Without it, injected browser wallets remain available.
 
 `frontend/.env.example` contains the same non-secret settings as a template. `frontend/.env` and `frontend/node_modules/` are git-ignored.
 
 ### Use the vault
 
-1. Open the frontend in a browser with an injected wallet such as MetaMask.
+1. Open the frontend in a browser with an injected wallet such as MetaMask, or choose WalletConnect to pair a mobile wallet by QR.
 2. Set the wallet network to Sepolia and connect it.
 3. Check the displayed network, wallet ETH balance, and your recorded vault balance. You can enter another address to inspect its Sepolia balances without connecting it; this is read-only, so transactions require connecting that same address in the wallet.
 4. Enter a positive ETH amount and choose **Deposit ETH**. Approve the transaction in the wallet; after Sepolia confirms it, the balances refresh.
