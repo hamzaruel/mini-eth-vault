@@ -1,0 +1,285 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #eef5f4;
+  background: #101820;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.setup-screen {
+  width: min(100% - 40px, 720px);
+  margin: 0 auto;
+  padding: 112px 0;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #73d9bc;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  letter-spacing: -0.07em;
+}
+
+.intro {
+  max-width: 34rem;
+  margin-top: 20px;
+  color: #a8b8be;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.wallet-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 52px;
+  padding: 24px;
+  border: 1px solid #2c3d44;
+  border-radius: 16px;
+  background: #17232b;
+}
+
+.card-label {
+  margin: 0 0 8px;
+  color: #73d9bc;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.wallet-card h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.wallet-address {
+  margin: 8px 0 0;
+  color: #a8b8be;
+  font-size: 0.9rem;
+}
+
+.connector-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wallet-button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  color: #10211e;
+  background: #73d9bc;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wallet-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.secondary-button {
+  color: #eef5f4;
+  background: #2c3d44;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.detail-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #2c3d44;
+  border-radius: 14px;
+  background: #17232b;
+}
+
+.detail-card h2 {
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.detail-card .wallet-address {
+  margin-bottom: 0;
+}
+
+.network-note {
+  margin-top: 16px;
+  color: #f3c979;
+}
+
+.action-card {
+  display: grid;
+  gap: 22px;
+  margin-top: 16px;
+  padding: 24px;
+  border: 1px solid #2c3d44;
+  border-radius: 16px;
+  background: #17232b;
+}
+
+.action-card h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.deposit-form {
+  display: grid;
+  gap: 10px;
+}
+
+.deposit-form label {
+  color: #a8b8be;
+  font-size: 0.9rem;
+}
+
+.deposit-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.deposit-controls input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #3a4b53;
+  border-radius: 10px;
+  color: #eef5f4;
+  background: #101820;
+  font: inherit;
+}
+
+.address-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #3a4b53;
+  border-radius: 10px;
+  color: #eef5f4;
+  background: #101820;
+  font: inherit;
+}
+
+.max-button {
+  min-width: 76px;
+}
+
+.success-note {
+  margin: 0;
+  color: #73d9bc;
+}
+
+.success-note a {
+  color: inherit;
+  font-weight: 700;
+}
+
+.pending-note {
+  margin: 0;
+  color: #f3c979;
+}
+
+.error-note {
+  margin: 0;
+  color: #ff9c9c;
+  line-height: 1.5;
+}
+
+.transaction-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transaction-item {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #2c3d44;
+  border-radius: 12px;
+  background: #101820;
+}
+
+.transaction-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.transaction-status {
+  color: #a8b8be;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+
+.transaction-status.confirmed {
+  color: #73d9bc;
+}
+
+.transaction-status.failed {
+  color: #ff9c9c;
+}
+
+.transaction-status.pending,
+.transaction-status.unknown {
+  color: #f3c979;
+}
+
+.transaction-hash {
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+  color: #a8b8be;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 600px) {
+  .wallet-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .wallet-button {
+    width: 100%;
+  }
+
+  .deposit-controls {
+    flex-direction: column;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}
